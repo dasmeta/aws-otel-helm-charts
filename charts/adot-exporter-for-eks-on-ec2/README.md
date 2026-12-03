@@ -78,6 +78,21 @@ $ helm search repo [REPO_NAME] # Run this command in order to see the charts.
 ```
 
 ## Configuration
+
+Set `adotCollector.daemonSet.priorityClassName` to an existing PriorityClass to
+give the node collector scheduling priority. The default is empty, which leaves
+pod priority unspecified. For example:
+
+```yaml
+adotCollector:
+  daemonSet:
+    priorityClassName: medium
+```
+
+Higher-priority collectors can preempt lower-priority workloads. Review workload
+replicas and disruption budgets before rollout. Roll back by removing the value.
+Verify rendering with `python3 charts/adot-exporter-for-eks-on-ec2/tests/test_priority.py`
+from the repository root (requires Helm and PyYAML).
 To add new features to adot config or override the default one use `adotConfig`:
 ```
 adotCollector:

@@ -3,3 +3,5 @@ documentation/
 
 # Ignore scripts folder
 scripts/
+tests/
+__pycache__/

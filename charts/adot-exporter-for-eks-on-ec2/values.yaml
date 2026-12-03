@@ -23,6 +23,8 @@ adotCollector:
     sidecarPullPolicy: "Always"
   daemonSet:
     enabled: true
+    # Existing PriorityClass for the node collector; empty preserves default priority.
+    priorityClassName: ""
     daemonSetName: "adot-collector-daemonset"
     createNamespace: true
     namespace: "amazon-metrics"
