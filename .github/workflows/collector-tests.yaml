@@ -1,0 +1,22 @@
+name: Collector chart tests
+on:
+  pull_request:
+    paths:
+      - charts/adot-exporter-for-eks-on-ec2/**
+      - .github/workflows/collector-tests.yaml
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: azure/setup-helm@v4
+        with:
+          version: v3.17.0
+      - run: python -m pip install PyYAML==6.0.2
+      - run: python charts/adot-exporter-for-eks-on-ec2/tests/test_priority.py
+      - run: helm lint charts/adot-exporter-for-eks-on-ec2
